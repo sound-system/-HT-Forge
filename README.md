@@ -11,83 +11,111 @@
 <img width="1866" height="912" alt="2" src="https://github.com/user-attachments/assets/efa2c2e0-7d95-487e-87bf-896dc4c0f201" />
 <img width="1867" height="911" alt="1" src="https://github.com/user-attachments/assets/b6beaf24-cd75-43d8-ac40-8402823ac6ed" />
 
-# HT Forge 2.3.2
+# HT Forge 2.3.3
 
-## HT Forge CiberSecurity
+## Plataforma profesional de pentesting automatizado
 
-## Novedades 2.3.2 y como lanzarla en windows https://git-scm.com/install/windows
+HT Forge es una plataforma modular de ciberseguridad ofensiva y defensa
+aplicada, desarrollada en español. Integra reconocimiento, análisis,
+explotación validada, gestión de evidencia y generación de informes en una
+sola instalación, con interfaz gráfica y CLI.
 
-### 🕸 Grafo de Superficie de Ataque interactivo
-Nueva vista **«Grafo de Ataque»** 
-- Visualización **dirigida por fuerzas** (Fruchterman-Reingold) de la superficie de ataque.
-- Tipos de nodo: objetivo, dominio, subdominio, IP, puerto, servicio, tecnología, endpoint, parámetro, CVE y hallazgo.
-- Colores por tipo y severidad (crítico, alto, medio, bajo, info).
-- **Zoom** con rueda del ratón y **arrastre/pan**.
-- **Selección de nodo** con clic: tipo, etiqueta, severidad, estado, módulo, conexiones y detalle.
-- Botón **Reorganizar** para recalcular el layout en el navegador.
-- **Analizar nodo con IA** y **Analizar grafo con IA**: envían el nodo o el resumen de superficie al analista local (read-only).
-- Generación por sesión (selector de sesiones o sesión actual).
-Detalles técnicos en `docs/RELEASE_NOTES_2.3.2.md`.
-### DEMO sin caducidad bloqueante
-- La edición **DEMO queda siempre operativa**: si la ventana de evaluación expira, se renueva automáticamente al iniciar, sin mostrar el aviso de «La DEMO de 24 horas ha expirado».
-- **Acceso completo** en DEMO: HT Brute Force ya no exige PREMIUM; basta una licencia válida.
-- Las licencias PRO/PREMIUM mantienen su caducidad real.
-### Mejoras heredadas de la correlación
-- Correlación contextual de hallazgos por endpoint, parámetro y tecnología.
-- Interfaz que muestra relaciones y explica que no prueban causalidad.
-- Mejoras de privacidad del grafo y nuevas pruebas de regresión
+> **Uso autorizado únicamente.** HT Forge está pensado para activos propios,
+> engagement con contrato y programas de bug bounty con permiso explícito.
 
-**DEMO · PRO · PREMIUM en un único paquete**
-
-HT Forge es una plataforma modular para investigación de seguridad, auditoría, bug bounty autorizado, laboratorios, CTF y pentesting con permiso. Esta edición unificada mantiene un único código y una única instalación; la edición activa se determina mediante el sistema de licencia existente.
-
-> **Uso autorizado únicamente.** Solo analiza sistemas sobre los que tengas permiso.
+🌐 English version: [README.en.md](README.en.md) ·
+Registro de cambios: [CHANGELOG.md](CHANGELOG.md)
 
 ---
 
-## Novedades 2.3.2
+## Novedades 2.3.3
 
-- Correlación contextual de hallazgos por endpoint, parámetro y tecnología.
-- Interfaz que muestra relaciones y explica que no prueban causalidad.
-- Mejoras de privacidad del grafo y nuevas pruebas de regresión.
-- Consulta `docs/RELEASE_NOTES_2.3.2.md` para el detalle.
+### Matriz de cobertura OWASP Top 10:2025
+
+Los informes incluyen una matriz derivada de los módulos realmente ejecutados,
+con estados honestos: **PROBADO**, **PARCIAL**, **NO EJECUTADO** y
+**NO TESTEABLE**. La categoría A09 (fallos de logging y alertado) se marca
+explícitamente como no testeable desde una evaluación externa: nunca se
+presenta como superada sin evidencia.
+
+La matriz aparece en JSON, HTML, Markdown y en el PDF con formato Hacking Team.
+
+### Verificación de fixes
+
+Cada hallazgo dispone de la acción **Verificar fix**. HT Forge repite la
+evidencia registrada y guarda el resultado en el propio hallazgo:
+
+- **CERRADO**: la firma de evidencia ya no aparece.
+- **SIGUE_ABIERTO**: la firma vuelve a aparecer, así que el exploit sigue vivo.
+- **INCONCLUSIVO**: no hay firma, URL verificable o la petición no se pudo
+  completar. Nunca se afirma un arreglo sin prueba.
+
+El resultado queda trazado con fecha, firma buscada, código de respuesta y
+extracto de la respuesta real.
+
+### BOLA multi-tenant
+
+Nuevo detector de broken object level authorization con dos tokens de tenants
+distintos. La prueba pasa a **VERIFIED** solo cuando la respuesta obtenida con
+el token del tenant A contiene la marca exclusiva del tenant B. Sin esa marca,
+el hallazgo queda como **CANDIDATE** y requiere confirmación.
+
+Está disponible desde el Workbench y como módulo `api_bola` dentro de un
+escaneo, para modelos de autorización multi-tenant y APIs con identificadores
+de objeto.
+
+Detalles técnicos en [docs/RELEASE_NOTES_2.3.3.md](docs/RELEASE_NOTES_2.3.3.md).
+
+---
 
 ## Qué incluye
 
-- Motor nativo Forge.
-- Crawler y descubrimiento de superficie.
-- Fingerprinting tecnológico.
-- SQL Injection con señales de error, baseline y comparación diferencial.
-- XSS reflejado y análisis de contexto.
-- IDOR/BOLA y controles de acceso.
-- LFI / Path Traversal.
-- SSRF, SSTI, SSI y otros detectores modulares.
-- API/OpenAPI/GraphQL y WebSocket testing.
-- Workbench con historial, Repeater y fuzzing controlado.
-- Findings con severidad, scoring y evidencias.
-- Exportación de informes HTML/PDF.
-- Dashboard Infographic Fixed v3.
-- Tema claro/oscuro y acento configurable.
-- DEMO, PRO y PREMIUM dentro del mismo paquete.
-- Validación por clave existente.
-- Detectores propios 2.0.0: anti-CSRF, tabnabbing, timestamp/hash disclosure, SRI y session ID en URL, con nivel de confianza por hallazgo.
-- SQLi ampliado: firmas de 10 DBMS mas, inferencia de columnas por ORDER BY y sondas stacked queries.
-- XSS ampliado: correccion de reflejado, deteccion de almacenado, sumideros DOM y vector iframe srcdoc.
-- Reportes en Documentos/HTForge con descarga en JSON, HTML, PDF, CSV, MD, XML y TXT.
-- Integración Telegram existente.
-- **HT Forge AI Core** local con Ollama/Hermes, análisis read-only y conocimiento local.
+- Motor nativo Forge con fases de reconocimiento, enumeración y análisis.
+- Crawler, fingerprinting tecnológico y descubrimiento de superficie.
+- Detectores de SQLi, XSS, SSRF, SSTI, XXE, LFI, path traversal, RCE,
+  cabeceras de seguridad, CSRF, CORS, secretos y configuración expuesta.
+- APIs REST/GraphQL y WebSocket testing, con importación de OpenAPI/Swagger.
+- Workbench con Repeater, historial, comparación de respuestas y fuzzing
+  controlado.
+- MCP en vivo: descubre servidores instalados en el sistema, permite
+  seleccionarlos y ejecutar sus herramientas desde la GUI con registro en
+  tiempo real.
+- OSINT interactivo: rastro público de dominios, URLs, emails y usuarios
+  (DNS, Certificate Transparency, RDAP, TLS, huella HTTP, robots.txt y
+  Wayback) con grafo de relaciones clicable, verificación de datos añadidos
+  contra la evidencia y brief opcional con IA local (Ollama).
+- Detectores reforzados de inyección de comandos (canario benigno evaluado en
+  parámetros GET y campos almacenados) y de SSTI multi-motor reflejado y
+  almacenado (Jinja/Twig, EJS/ERB, Pug, Velocity, Thymeleaf…).
+- MCP propio ampliado: análisis de cadenas de ataque sobre sesiones
+  (estados Observed/Confirmed/Inferred/Not tested con prerrequisitos),
+  búsqueda en el pack local recon-skills y recolección OSINT como herramientas.
+- Pipeline de Evidencia con puntuación ponderada, estados de verificación y
+  cola de revisión humana.
+- HT Forge AI Core local con Ollama/Hermes, análisis de hallazgos y playbooks
+  de explotación consultivos.
+- Grafo de Superficie de Ataque interactivo con selección de nodo y análisis
+  por IA.
+- Matriz OWASP Top 10:2025 y verificación de fixes.
+- Informes en JSON, HTML, PDF, CSV, Markdown, XML, TXT, SARIF 2.1.0, STIX y
+  paquete de evidencias.
+- Dashboard Infographic Fixed v3 y tema claro/oscuro.
+- Token de API por arranque, validación de Host/Origin y manifiesto de
+  integridad.
+- Licencias gestionadas localmente.
 
 ---
 
 ## Ediciones
 
-| Edición | Acceso |
+| Edición | Alcance |
 |---|---|
-| **DEMO** | Prueba con las limitaciones definidas por licencia/perfil |
-| **PRO** | Capacidades ampliadas según licencia |
-| **PREMIUM** | Conjunto completo de módulos y Workbench |
+| **Estándar** | Motor, detectores, informes y AI Core local. |
+| **PRO** | Capacidades ampliadas según licencia. |
+| **PREMIUM** | Conjunto completo de módulos y Workbench. |
 
-No hay tres instalaciones separadas: **las tres ediciones forman parte de esta distribución unificada**.
+Una sola instalación, una sola base de código. La edición activa se resuelve
+desde la licencia local.
 
 ---
 
@@ -100,138 +128,78 @@ chmod +x launch.sh
 
 Por defecto la GUI queda disponible en `http://127.0.0.1:9090`.
 
----
-
 ## Arranque en Windows
 
-El paquete incluye el script `build_tools\build_windows_exe.ps1` para generar el PE nativo y, si está instalado Inno Setup 6, el instalador.
+El paquete incluye `build_tools\build_windows_exe.ps1` para generar el PE
+nativo y, si está instalado Inno Setup 6, el instalador. No se incluye un
+`.exe` precompilado ni una licencia activada.
 
-Esta distribución de código no incluye un `.exe` precompilado ni un archivo de licencia activado.
-
----
-
-## Estructura
-
-```text
-core/       Motor, licencia, DB, scoring, Workbench y servicios internos
-plugins/    Detectores y módulos de seguridad
-ui/         Dashboard y servidor local
-tests/      Suite de regresión
-docs/       Documentación técnica
-security/   Material de integridad y claves públicas
-runtime/    Estado local de instalación (sin historial de escaneos)
-reports/    Destino de nuevos informes
-```
-
----
-
-## HT Forge AI Core · Ollama / Hermes
-
-La distribución incluye una capa de IA **opcional y local**. El modelo no sustituye al motor Forge: analiza evidencias ya obtenidas, ayuda a clasificar hallazgos, detectar riesgo de falso positivo, correlacionar resultados y preparar resúmenes técnicos.
-
-### Activación local
-
-1. Instala Ollama en el equipo.
-2. Inicia el servicio local de Ollama.
-3. Descarga el modelo recomendado:
-
-```powershell
-ollama pull llama3.1:latest
-```
-
-4. Inicia HT Forge y abre **HT Forge AI**.
-
-Variables opcionales:
-
-```text
-HTFORGE_OLLAMA_URL=http://127.0.0.1:11434
-HTFORGE_AI_MODEL=llama3.1:latest
-```
-
-La integración por defecto es `127.0.0.1`; no se envían hallazgos a servicios externos. La IA permanece **READ-ONLY** y no tiene acceso a shell ni ejecución arbitraria.
-
-### Funciones de la primera integración
-
-- comprobación de Ollama y modelos instalados;
-- análisis estructurado de un finding;
-- resumen inteligente de una sesión;
-- recuperación de conocimiento local por categoría;
-- normalización de veredictos y confianza;
-- política que bloquea acciones de ejecución.
-
-> La disponibilidad de un modelo depende de que esté instalado en el equipo. El paquete no incluye los pesos de los modelos para mantener una distribución razonable.
-
-## Estado de calidad heredado de la compilación 2.2.0
-
-Suite AI verificada antes del empaquetado:
-
-**14/14 pruebas AI OK** (9 existentes + 5 nuevas)
-
-La limpieza de distribución elimina datos generados durante desarrollo, incluyendo informes anteriores, base de datos SQLite de sesiones y cachés Python.
-
-### Conservado intencionadamente
-
-- Sistema de validación por clave/licencia.
-- Activación y protección de licencia.
-- Integración Telegram.
-- Módulos nativos de HT Forge.
-
-No se alteran esos mecanismos durante esta limpieza.
-
----
-
-## Reportes
-
-Los informes nuevos se almacenan en `reports/` y se generan por sesión. El dashboard permite acceder a los formatos disponibles cuando el escaneo termina.
-
----
-
-## Seguridad del propio producto
-
-HT Forge debe ejecutarse con los mínimos privilegios necesarios. La GUI está diseñada para uso local. Antes de exponerla fuera de `127.0.0.1`, debe revisarse el modelo de autenticación y las cabeceras HTTP.
-
----
-
-## Autor
-
-**Creada por Juan Antonio para la Comunidad de Hackers y Expertos en CiberSeguridad en España y la Comunidad Hispano Hablante.**
-
-## HT Forge 2.2.0 — Verified Security Workbench (base anterior)
-- Centralized evidence states: DISCOVERED/CANDIDATE/PROBED/CORRELATED/VERIFIED/CONFIRMED/INCONCLUSIVE/REFUTED.
-- Evidence quality metadata and conservative Core/AI correlation; local AI remains read-only and cannot override Forge Core.
-- Runtime module-health inventory at `/api/module-health` distinguishing functional, discovery-only and broken imports.
-- Functional OpenAPI/Swagger/API documentation discovery module.
-- Fixed `Context.get_report()` and normalized every finding before emission.
-- Automated QA includes the packaged AI regression suite; the release must be validated with the tests actually shipped in this package.
-
-## HT Forge 2.3.2 — Quality Foundation
-
-This release adds the **Detector Quality Lab** under **HT Forge AI** and exposes the local-only endpoint `GET /api/quality-lab`. It checks synthetic evidence-policy cases, evidence normalization/scoring consistency, and plugin import health without sending traffic to targets. The AI analyst can also prepare advisory validation plans for selected findings; plans do not execute shell commands or send network requests. It also fixes a confirmation-policy exception when a low-evidence finding is downgraded.
-
-Run the shipped checks with:
+## Contenedores
 
 ```bash
-python -m unittest discover -s tests -v
-python -m unittest ai_core.test_ai_core_220 -v
+docker compose up --build
 ```
 
-These checks do not replace a real detection benchmark. For measurable false-positive/false-negative rates, run the detectors against a controlled corpus containing both vulnerable and non-vulnerable fixtures.
-
-
-## VulnLab Benchmark y Evidence Graph
-
-- **HT Forge AI → VulnLab** ejecuta un benchmark local de 20 casos sintéticos, en loopback y puerto temporal, con TP/FP/FN/TN por adaptador de prueba.
-- **Evidence Graph** correlaciona hallazgos, endpoints, tecnologías y campos de evidencia sin incluir query strings ni valores sensibles.
-- **Asistente de explotación controlada** prepara planes de validación seguros y explicados. Es consultivo: no ejecuta comandos ni extrae datos.
-
-Pruebas añadidas:
+## CLI
 
 ```bash
-python -m unittest discover -s tests -v
-python -m unittest ai_core.test_ai_core_220 -v
+htforge --version
+htforge scan -t https://objetivo-autorizado.example -f sarif --fail-on high
+htforge license --status
 ```
 
-El VulnLab actual mide los adaptadores del benchmark, no todos los plugins reales. No debe interpretarse como una tasa global de precisión/recall del producto.
+El escaneo por CLI admite selección de perfiles, formato de informe y umbral
+de severidad para pipelines CI.
+
+---
+
+## Informes
+
+Los informes se guardan en `Documentos/HTForge` en Windows y en
+`~/.htforge/reports` en Linux/macOS. Incluyen resumen ejecutivo, superficie
+observada, matriz de cobertura, hallazgos priorizados, evidencia, impacto y
+remediación, con la marca editorial de Hacking Team.
+
+SARIF 2.1.0 puede subirse a GitHub Code Scanning u otros agregadores.
+
+---
+
+## Gráficos
+
+HT Forge incluye un generador de gráficos con [chartli](https://github.com/ahmadawais/chartli)
+(Apache-2.0). La página `/charts` permite pegar datos, elegir tipo
+(`svg`, `spark`, `bars`, `columns`, `ascii`, `unicode`, `braille`, `heatmap`) y
+generar la salida en el navegador; también se puede partir del ID de una
+sesión para obtener los gráficos de hallazgos por módulo y por severidad.
+
+En CLI: `htforge charts --values "5 2 1 3" --labels web,api,db,proxy -t svg -o grafico.svg`.
+Requiere `npm install -g chartli@1.0.0` (o `CHARTLI_BIN`). Detalle en
+[`docs/CHARTS.md`](docs/CHARTS.md).
+
+---
+
+## Seguridad del producto
+
+- Token de API aleatorio por arranque, enviado en `X-HTForge-Token` (o
+  `?token=` en descargas). Sin token, la API responde 403.
+- Validación de `Host` y `Origin`; sin CORS wildcard.
+- Límite de cuerpo y timeouts en el servidor local.
+- ScopeGuard opt-in en `config/settings.json` o `HTFORGE_ENFORCE_SCOPE=1`.
+- Manifiesto SHA-256 en `security/manifest.json` para verificar integridad.
+- El paquete no incluye licencias activadas, credenciales de usuario ni
+  historial de sesiones.
+- Actualizador informativo: avisa de nuevas versiones, nunca descarga ni
+  ejecuta código automáticamente.
+
+---
+
+## Autor y licencia
+
+Creada por **Juan Antonio** para la comunidad hispanohablante de hacking y
+ciberseguridad. Licencia MIT. Atribuciones de metodología de terceros en
+[docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md).
+
+Soporte y novedades: https://hackingteamoficcial.uk
 
 🚀 Si te mola la ciberseguridad y quieres subir de nivel rodeado de gente que está en lo mismo que tú… este es tu sitio.
 
